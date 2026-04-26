@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Learn | Elevate Your Academic Journey</title>
+    <meta name="description" content="Lumina Learn is a futuristic academic platform featuring AI-powered study tools, focus optimization, and seamless task management.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon"><i class="fas fa-microchip"></i></span>
+            <span class="logo-text">Lumina<span>Learn</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#dashboard" class="active">Dashboard</a></li>
+            <li><a href="#tools">AI Tools</a></li>
+            <li><a href="#planner">Planner</a></li>
+            <li><a href="#community">Community</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-icon"><i class="fas fa-bell"></i></button>
+            <button id="auth-trigger" class="btn secondary">Login</button>
+            <div class="profile-avatar" style="display: none;">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile">
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1 class="reveal-text">Master Your <span>Future</span></h1>
+                <p class="subtitle">The next generation of academic excellence. Powered by intelligence, designed for focus.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">84%</span>
+                        <span class="stat-label">Focus Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Tasks Done</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">4.5h</span>
+                        <span class="stat-label">Study Time</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="orb-container">
+                    <img src="hero-bg.png" alt="Futuristic Dashboard" class="hero-img">
+                    <div class="orb"></div>
+                    <div class="orb-ring"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-grid">
+            <!-- Focus Mode Card -->
+            <div class="card focus-card glass">
+                <div class="card-header">
+                    <h3><i class="fas fa-brain"></i> Focus Pulse</h3>
+                    <span class="status-badge pulse">Live</span>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <span class="time">25:00</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn primary">Start Session</button>
+                    <button class="btn secondary">Settings</button>
+                </div>
+            </div>
+
+            <!-- AI Companion Card -->
+            <div id="tools" class="card ai-card glass">
+                <div class="card-header">
+                    <h3><i class="fas fa-robot"></i> AI Companion</h3>
+                    <div class="ai-status">Ready</div>
+                </div>
+                <div class="ai-chat-preview" id="chat-container">
+                    <div class="message bot">How can I help with your studies today?</div>
+                </div>
+                <div class="ai-quick-actions">
+                    <button class="chip">Summarize</button>
+                    <button class="chip">Quiz Me</button>
+                    <button class="chip">Solve Math</button>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="ai-input" placeholder="Ask anything...">
+                    <button class="send-btn" id="ai-send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <!-- Planner Card -->
+            <div id="planner" class="card planner-card glass">
+                <div class="card-header">
+                    <h3><i class="fas fa-calendar-alt"></i> Today's Flow</h3>
+                    <span class="task-count" id="task-count">2/3 Done</span>
+                </div>
+                <div class="task-input-group">
+                    <input type="text" id="new-task" placeholder="Add new task...">
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="task-list" id="task-list">
+                    <div class="task-item done" data-id="1">
+                        <div class="check"><i class="fas fa-check"></i></div>
+                        <div class="task-info">
+                            <p>History Essay Outline</p>
+                            <span>Completed 2h ago</span>
+                        </div>
+                        <button class="delete-task"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div class="task-item active" data-id="2">
+                        <div class="check"></div>
+                        <div class="task-info">
+                            <p>Quantum Mechanics Quiz</p>
+                            <span>Due in 3h</span>
+                        </div>
+                        <button class="delete-task"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Card -->
+            <div class="card resources-card glass">
+                <div class="card-header">
+                    <h3><i class="fas fa-books"></i> Quick Access</h3>
+                </div>
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Syllabus</span>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-video"></i>
+                        <span>Lectures</span>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-link"></i>
+                        <span>Library</span>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-users"></i>
+                        <span>Groups</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="community-section">
+            <h2 class="section-title">Community <span class="accent-text">Pulse</span></h2>
+            <div class="community-grid">
+                <div class="card community-card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-comments"></i> Peer Discussion</h3>
+                    </div>
+                    <div class="discussion-feed" id="discussion-feed">
+                        <!-- Posts will load here -->
+                    </div>
+                    <div class="discussion-input-group">
+                        <input type="text" id="discussion-input" placeholder="Share a study update...">
+                        <button id="post-btn" class="btn primary"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <div class="card advisor-card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-tie"></i> Connect with Advisor</h3>
+                    </div>
+                    <form class="advisor-form" id="advisor-form">
+                        <select class="form-input">
+                            <option>Select Advisor</option>
+                            <option>Dr. Aris (Academic)</option>
+                            <option>Prof. Elena (Career)</option>
+                        </select>
+                        <textarea class="form-input" placeholder="Type your message..."></textarea>
+                        <button type="submit" class="btn primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Lumina Learn. Designed for the ambitious.</p>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <div class="auth-header">
+                <h2 id="auth-title">Welcome to <span class="accent-text">Lumina</span></h2>
+                <p id="auth-subtitle">Sign in to sync your study progress</p>
+            </div>
+            <form id="auth-form" class="auth-form">
+                <input type="email" id="auth-email" placeholder="Email Address" required class="form-input">
+                <input type="password" id="auth-password" placeholder="Password" required class="form-input">
+                <button type="submit" id="auth-submit-btn" class="btn primary full-width">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p id="auth-toggle-text">Don't have an account? <a href="#" id="auth-toggle">Sign Up</a></p>
+                <p class="small">Persistence powered by Supabase</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
